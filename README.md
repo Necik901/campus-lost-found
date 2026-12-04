@@ -7,6 +7,7 @@
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F?logo=springboot&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Tests](https://img.shields.io/badge/tests-32%20passed-brightgreen)
+![CI](https://github.com/Necik901/campus-lost-found/actions/workflows/ci.yml/badge.svg)
 
 ## 界面预览
 
