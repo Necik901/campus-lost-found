@@ -1,0 +1,50 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: campus-lost-found
+
+  # 默认使用内存版 H2，克隆仓库后无需安装数据库即可启动
+  datasource:
+    url: jdbc:h2:mem:lostfound;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jackson:
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: false
+
+# 匹配算法与业务参数，可按学校实际数据调整
+lostfound:
+  match:
+    threshold: 0.55        # 综合得分达到该值才生成匹配记录
+    max-candidates: 300    # 单次匹配最多比对的候选数
+    time-window-days: 60   # 粗筛时间窗口
+  order:
+    expire-days: 3         # 待审核订单超过该天数自动失效
+  demo-data: true          # 启动时载入演示数据（生产环境置为 false）
+
+logging:
+  level:
+    com.campus.lostfound: INFO
+    org.hibernate.SQL: WARN
