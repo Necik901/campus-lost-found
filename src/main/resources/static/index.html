@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园失物招领 · FindIt</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark">FI</span>
+        <div>
+            <h1>校园失物招领</h1>
+            <p>FindIt · 让每一件失物都能回家</p>
+        </div>
+    </div>
+    <nav class="nav">
+        <button class="nav-btn active" data-view="home">信息广场</button>
+        <button class="nav-btn" data-view="orders" id="navOrders">我的认领</button>
+        <button class="nav-btn" data-view="review" id="navReview">待我审核<span class="badge" id="reviewBadge" hidden>0</span></button>
+    </nav>
+    <div class="user-area" id="userArea">
+        <button class="btn ghost" id="loginBtn">登录</button>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-text">
+            <h2>丢了东西？先别急。</h2>
+            <p>发布信息后，系统会基于物品特征、地点与时间自动比对，第一时间把可能匹配的招领信息推给你。</p>
+            <button class="btn primary lg" id="publishBtn">＋ 发布失物 / 招领</button>
+        </div>
+        <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="toolbar">
+        <div class="tabs" id="typeTabs">
+            <button class="tab active" data-type="">全部</button>
+            <button class="tab" data-type="LOST">失物</button>
+            <button class="tab" data-type="FOUND">招领</button>
+        </div>
+        <div class="filters">
+            <select id="categoryFilter">
+                <option value="">全部分类</option>
+                <option value="ELECTRONICS">电子产品</option>
+                <option value="CARD">证件卡片</option>
+                <option value="BOOK">书籍资料</option>
+                <option value="CLOTHING">衣物饰品</option>
+                <option value="KEY">钥匙</option>
+                <option value="DAILY">生活用品</option>
+                <option value="OTHER">其他</option>
+            </select>
+            <input type="search" id="keywordInput" placeholder="搜索物品名称、描述或地点…">
+            <button class="btn primary" id="searchBtn">搜索</button>
+        </div>
+    </section>
+
+    <section class="item-grid" id="itemList"></section>
+    <div class="empty" id="emptyState" hidden>
+        <p>暂无符合条件的信息</p>
+        <span>换个筛选条件，或发布一条新的信息</span>
+    </div>
+    <div class="pager" id="pager"></div>
+</main>
+
+<!-- 登录 / 注册 -->
+<div class="modal" id="authModal" hidden>
+    <div class="modal-card sm">
+        <header>
+            <h3 id="authTitle">登录</h3>
+            <button class="close" data-close>&times;</button>
+        </header>
+        <div class="modal-body">
+            <div class="field">
+                <label>用户名</label>
+                <input id="authUsername" placeholder="请输入用户名">
+            </div>
+            <div class="field">
+                <label>密码</label>
+                <input id="authPassword" type="password" placeholder="请输入密码">
+            </div>
+            <div class="field register-only" hidden>
+                <label>真实姓名</label>
+                <input id="authRealName" placeholder="用于线下核验身份">
+            </div>
+            <div class="field register-only" hidden>
+                <label>学号</label>
+                <input id="authStudentNo" placeholder="选填">
+            </div>
+            <p class="hint" id="authHint"></p>
+            <button class="btn primary block" id="authSubmit">登录</button>
+            <p class="switch-line">
+                <span id="authSwitchText">还没有账号？</span>
+                <a href="javascript:void 0" id="authSwitch">去注册</a>
+            </p>
+            <p class="demo-tip">演示账号：<code>zhangsan / 123456</code>，管理员 <code>admin / admin123</code></p>
+        </div>
+    </div>
+</div>
+
+<!-- 发布 -->
+<div class="modal" id="publishModal" hidden>
+    <div class="modal-card">
+        <header>
+            <h3>发布信息</h3>
+            <button class="close" data-close>&times;</button>
+        </header>
+        <div class="modal-body">
+            <div class="type-switch" id="publishType">
+                <button class="active" data-type="LOST">我丢了东西</button>
+                <button data-type="FOUND">我捡到东西</button>
+            </div>
+            <div class="field">
+                <label>标题 <i>*</i></label>
+                <input id="pTitle" placeholder="如：丢失黑色蓝牙耳机">
+            </div>
+            <div class="grid-2">
+                <div class="field">
+                    <label>分类</label>
+                    <select id="pCategory">
+                        <option value="ELECTRONICS">电子产品</option>
+                        <option value="CARD">证件卡片</option>
+                        <option value="BOOK">书籍资料</option>
+                        <option value="CLOTHING">衣物饰品</option>
+                        <option value="KEY">钥匙</option>
+                        <option value="DAILY">生活用品</option>
+                        <option value="OTHER" selected>其他</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>颜色特征</label>
+                    <input id="pColor" placeholder="如：黑色">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="field">
+                    <label>地点</label>
+                    <input id="pLocation" placeholder="如：图书馆三楼自习室">
+                </div>
+                <div class="field">
+                    <label>时间</label>
+                    <input id="pTime" type="datetime-local">
+                </div>
+            </div>
+            <div class="field">
+                <label>详细描述</label>
+                <textarea id="pDescription" rows="3" placeholder="越具体越容易被匹配到，如品牌、划痕、贴纸等独有特征"></textarea>
+            </div>
+            <div class="field">
+                <label>联系方式</label>
+                <input id="pContact" placeholder="手机号 / 微信">
+            </div>
+            <p class="hint" id="publishHint"></p>
+            <button class="btn primary block" id="publishSubmit">发布并智能匹配</button>
+        </div>
+    </div>
+</div>
+
+<!-- 详情 -->
+<div class="modal" id="detailModal" hidden>
+    <div class="modal-card">
+        <header>
+            <h3 id="detailTitle">信息详情</h3>
+            <button class="close" data-close>&times;</button>
+        </header>
+        <div class="modal-body" id="detailBody"></div>
+    </div>
+</div>
+
+<footer class="footer">
+    <span>Campus Lost &amp; Found · Spring Boot 3 + JPA 开源示例</span>
+</footer>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
