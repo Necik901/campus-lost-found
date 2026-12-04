@@ -16,6 +16,29 @@
     <version>1.0.0</version>
     <name>campus-lost-found</name>
     <description>校园失物招领管理系统</description>
+    <url>https://github.com/Necik901/campus-lost-found</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>Necik901</id>
+            <url>https://github.com/Necik901</url>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/Necik901/campus-lost-found.git</connection>
+        <developerConnection>scm:git:git@github.com:Necik901/campus-lost-found.git</developerConnection>
+        <url>https://github.com/Necik901/campus-lost-found</url>
+        <tag>HEAD</tag>
+    </scm>
 
     <properties>
         <java.version>17</java.version>
