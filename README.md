@@ -67,7 +67,7 @@
 环境要求：**JDK 17+**、**Maven 3.8+**
 
 ```bash
-git clone https://github.com/<your-name>/campus-lost-found.git
+git clone https://github.com/Necik901/campus-lost-found.git
 cd campus-lost-found
 mvn spring-boot:run
 ```
