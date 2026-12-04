@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:lostfound_test;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+
+lostfound:
+  demo-data: false
+  match:
+    threshold: 0.55
+    max-candidates: 300
+    time-window-days: 60
+  order:
+    expire-days: 3
+
+logging:
+  level:
+    root: WARN
+    com.campus.lostfound: INFO
